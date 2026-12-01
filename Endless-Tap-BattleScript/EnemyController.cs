@@ -192,7 +192,7 @@ public class EnemyController : MonoBehaviour
             .AppendCallback(() => LastProcess());     
         }
         // HPが0ではないならspeedを-1下げる
-        if(currentHp!=0)
+        if(currentHp! = 0)
         {
             currentSpeed--;
             if(currentSpeed==0)
@@ -236,12 +236,12 @@ public class EnemyController : MonoBehaviour
     {
         // 制限時間を計算
         timeLimit = currentMaxHp / player.totalAttack;
-        // 制限時間の最小値と最大値の設定
+        // 制限時間の設定
         timeLimit = Mathf.Clamp(timeLimit, 3f, 30f);
-        // 開始処理
+        // 開始時間（初期は0）
         timer = 0f;
-        // 画面をタップする回数を決める
-        targetTapCount = Mathf.Clamp(currentHp/(player.totalAttack/5),10,999);
+        // 画面をタップする回数の計算
+        targetTapCount = Mathf.Clamp(currentHp/(player.totalAttack/5), 10, 999);
         // テキストを初期化
         spawnEnemy.enemyAttackEventText.text = "";
         // 画像の表示する割合を初期化
@@ -256,7 +256,7 @@ public class EnemyController : MonoBehaviour
         if (!isChecking) return;
         // 制限時間の設定
         timer += Time.deltaTime;
-        // カウントダウン用
+        // カウントダウンの計算
         float remainingTime = Mathf.Max(0f, timeLimit - timer);
         // 画面に表示するテキスト
         spawnEnemy.enemyAttackEventText.text = $"画面を{targetTapCount}/{currentTapCount}回押せ\n残り{remainingTime:N0}秒";
@@ -283,7 +283,6 @@ public class EnemyController : MonoBehaviour
         // 計算した制限時間を超えたら失敗
         if (remainingTime==0)
         {
-            // 初期化
             isChecking = false;
             spawnEnemy.enemyAttackEventPanel.SetActive(false);
             // 失敗した場合
