@@ -4,32 +4,32 @@ using UnityEngine;
 using System.Linq; 
 public class ClickController : MonoBehaviour
 {
-    [Header("ƒvƒŒƒCƒ„[ƒf[ƒ^")]
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ‡ãƒ¼ã‚¿")]
     [SerializeField] PlayerController playerStatus;
-    [Header("•\¦‚³‚ê‚éƒpƒlƒ‹—p")]
+    [Header("è¡¨ç¤ºã•ã‚Œã‚‹ãƒ‘ãƒãƒ«ç”¨")]
     [SerializeField] private GameManager gameManager;
-    [Header("SE—p")]
+    [Header("SEç”¨")]
     [SerializeField] private VolumeController se;
 
     void Update()
     {
-        // •\¦‚³‚ê‚éƒpƒlƒ‹‚ª‘S‚Ä”ñ•\¦‚Å‰Ÿ‚³‚ê‚½‚çˆ—
+        // è¡¨ç¤ºã•ã‚Œã‚‹ãƒ‘ãƒãƒ«ãŒå…¨ã¦éè¡¨ç¤ºã§æŠ¼ã•ã‚ŒãŸã‚‰å‡¦ç†
         if(Input.GetMouseButtonDown(0) && gameManager.displayPanel.All(e=>!e.activeSelf))
         {
-            // ƒNƒŠƒbƒN‚³‚ê‚½‚Ì‰¹
+            // ã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸæ™‚ã®éŸ³
             se.SESoundButton(0);
 
-            // ƒNƒŠƒbƒN‚µ‚½‰æ–Ê‚ÌÀ•W‚ğAƒQ[ƒ€“à‚Ì2D¢ŠEÀ•W‚É•ÏŠ·
+            // ã‚¯ãƒªãƒƒã‚¯ã—ãŸç”»é¢ã®åº§æ¨™ã‚’ã€ã‚²ãƒ¼ãƒ å†…ã®2Dä¸–ç•Œåº§æ¨™ã«å¤‰æ›
             Vector2 clickPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
-            // ‚»‚ÌÀ•W‚ÉƒRƒ‰ƒCƒ_[‚ª‚ ‚é‚©”»’è
+            // ãã®åº§æ¨™ã«ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ãŒã‚ã‚‹ã‹åˆ¤å®š
             RaycastHit2D hit = Physics2D.Raycast(clickPosition, Vector2.zero);
 
             if (hit.collider != null)
             {
                 if (hit.collider.CompareTag("Enemy"))
                 {
-                    // “G‚Ö‚ÌUŒ‚ˆ—
+                    // æ•µã¸ã®æ”»æ’ƒå‡¦ç†
                     EnemyController hitEnemy = hit.collider.gameObject.GetComponent<EnemyController>();
                     if (hitEnemy.currentHp == 0) return;
                     hitEnemy.EnemyrDamage(playerStatus.FinalAtk, playerStatus.currentCriticalHitRate, playerStatus.currentCriticalDamage);
