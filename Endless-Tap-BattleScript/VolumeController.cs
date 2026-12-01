@@ -5,122 +5,122 @@ using UnityEngine.UI;
 
 public class VolumeController : MonoBehaviour
 {
-    [Header("BGM—pƒXƒ‰ƒCƒ_[")]
+    [Header("BGMç”¨ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼")]
     [SerializeField] private Slider bgmSlider; 
-    [Header("SE—pƒXƒ‰ƒCƒ_[")]
+    [Header("SEç”¨ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼")]
     [SerializeField] private Slider seSlider;  
-    [Header("BGM‚ÌAudioClip&AudioSource")]
+    [Header("BGMã®AudioClip&AudioSource")]
     [SerializeField] private List<AudioClip> bgmAudioClip = new List<AudioClip>();
     [SerializeField] private AudioSource bgmAudioSource;
-    [Header("SE‚ÌAudioClip&AudioSource")]
+    [Header("SEã®AudioClip&AudioSource")]
     [SerializeField] private List<AudioClip> seAudioAudioClip = new List<AudioClip>();
     [SerializeField] private AudioSource seAudioSource;
-    [Header("•\¦‚·‚éƒpƒlƒ‹")]
+    [Header("è¡¨ç¤ºã™ã‚‹ãƒ‘ãƒãƒ«")]
     [SerializeField] private GameObject displayPanel;
-    [Header("Boss‚Ì‹È‚Ì”Ô†")]
-    [SerializeField] private int bossSongIndex = 0;
-    [SerializeField] private int songCount = 0;
+    [Header("Bossã®æ›²ã®ç•ªå·")]
+    [SerializeField] private int bossSongIndex;
+    [SerializeField] private int songCount;
 
-    // •Û‘¶—pƒL[‚Ì’è”
+    // ä¿å­˜ç”¨ã‚­ãƒ¼ã®å®šæ•°
     private const string BGM_VOLUME_KEY = "BGM_Volume";
     private const string SE_VOLUME_KEY = "SE_Volume";
 
     private void Awake()
     {
-        // ‰Šú‰»
+        // åˆæœŸåŒ–
         displayPanel.SetActive(false);
         bossSongIndex = 0;
         songCount = 0;
     }
     private void Start()
     {
-        // •Û‘¶‚³‚ê‚½‰¹—Ê‚ğ“Ç‚İ‚Ş
+        // ä¿å­˜ã•ã‚ŒãŸéŸ³é‡ã‚’èª­ã¿è¾¼ã‚€
         float savedBGMVolume = PlayerPrefs.GetFloat(BGM_VOLUME_KEY, 0.4f);
         float savedSEVolume = PlayerPrefs.GetFloat(SE_VOLUME_KEY, 0.8f);
 
-        // ƒXƒ‰ƒCƒ_[‚ÆAudioSource‚É‰Šú’l‚ğ“K—p
+        // ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼ã¨AudioSourceã«åˆæœŸå€¤ã‚’é©ç”¨
         bgmSlider.value = savedBGMVolume;
         bgmAudioSource.volume = savedBGMVolume;
         seSlider.value = savedSEVolume;
         seAudioSource.volume = savedSEVolume;
 
-        // ƒXƒ‰ƒCƒ_[‚Ì’l‚ª•ÏX‚³‚ê‚½‚ÌƒCƒxƒ“ƒg‚ğ“o˜^
+        // ã‚¹ãƒ©ã‚¤ãƒ€ãƒ¼ã®å€¤ãŒå¤‰æ›´ã•ã‚ŒãŸæ™‚ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚’ç™»éŒ²
         bgmSlider.onValueChanged.AddListener(SetBGMVolume);
         seSlider.onValueChanged.AddListener(SetSEVolume);
     }
     /// <summary>
-    ///  BGM‚Ì‰¹—Ê‚ğ•ÏX,•Û‘¶‚·‚éˆ—
+    ///  BGMã®éŸ³é‡ã‚’å¤‰æ›´,ä¿å­˜ã™ã‚‹å‡¦ç†
     /// </summary>
     /// <param name="volume"></param>
     public void SetBGMVolume(float volume)
     {
         bgmAudioSource.volume = volume;
-        // ƒf[ƒ^‚ğ•Û‘¶
+        // ãƒ‡ãƒ¼ã‚¿ã‚’ä¿å­˜
         PlayerPrefs.SetFloat(BGM_VOLUME_KEY, volume); 
         PlayerPrefs.Save();
     }
 
     /// <summary>
-    /// SE‚Ì‰¹—Ê‚ğ•ÏX,•Û‘¶‚·‚éˆ—
+    /// SEã®éŸ³é‡ã‚’å¤‰æ›´,ä¿å­˜ã™ã‚‹å‡¦ç†
     /// </summary>
     /// <param name="volume"></param>
     public void SetSEVolume(float volume)
     {
         seAudioSource.volume = volume;
-        // ƒf[ƒ^‚ğ•Û‘¶
+        // ãƒ‡ãƒ¼ã‚¿ã‚’ä¿å­˜
         PlayerPrefs.SetFloat(SE_VOLUME_KEY, volume);
         PlayerPrefs.Save();
     }
     /// <summary>
-    /// ‚±‚Ìƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚ç•\¦‚·‚éƒpƒlƒ‹‚ğ•\¦‚·‚é
+    /// ã“ã®ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰è¡¨ç¤ºã™ã‚‹ãƒ‘ãƒãƒ«ã‚’è¡¨ç¤ºã™ã‚‹
     /// </summary>
     public void PushVolumeButton() => displayPanel.SetActive(true);
     /// <summary>
-    /// ‚±‚Ìƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚ç•\¦‚·‚éƒpƒlƒ‹‚ğ”ñ•\¦‚·‚é
+    /// ã“ã®ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰è¡¨ç¤ºã™ã‚‹ãƒ‘ãƒãƒ«ã‚’éè¡¨ç¤ºã™ã‚‹
     /// </summary>
     public void PushCloseButton() => displayPanel.SetActive(false);
     /// <summary>
-    /// “G‚Ì‹È‚©Boss‚Ì‹È‚ğ—¬‚·
+    /// æ•µã®æ›²ã‹Bossã®æ›²ã‚’æµã™
     /// </summary>
     /// <param name="songCount"></param>
     public void BGMSong()
     {
-        // ŒÄ‚Î‚ê‚é‚²‚Æ‚É+1‚·‚é
+        // å‘¼ã°ã‚Œã‚‹ã”ã¨ã«+1ã™ã‚‹
         songCount++;
 
-        // songCount‚ª5‚É‚È‚é‚½‚Ñ‚ÉBoss‹È‚ª—¬‚ê‚éˆ—
+        // songCountãŒ5ã«ãªã‚‹ãŸã³ã«Bossæ›²ãŒæµã‚Œã‚‹å‡¦ç†
         if (songCount == 5)
         {
-            // ¡‚È‚Á‚Ä‚¢‚éBGM‚ğ~‚ß‚é
+            // ä»Šãªã£ã¦ã„ã‚‹BGMã‚’æ­¢ã‚ã‚‹
             bgmAudioSource.Stop();
-            // ‰Šú‰»
+            // åˆæœŸåŒ–
             songCount = 0;
-            // ŒÄ‚Î‚ê‚é‚²‚Æ‚É+1‚·‚é
+            // å‘¼ã°ã‚Œã‚‹ã”ã¨ã«+1ã™ã‚‹
             bossSongIndex++;
-            // ‰Šú‰»
+            // å…¨ã¦ã®æ›²ãŒæœ€å¾Œã¾ã§å‘¼ã°ã‚ŒãŸã‚‰åˆæœŸåŒ–
             if (bossSongIndex>=bgmAudioClip.Count) bossSongIndex = 1;
-            // ŒÄ‚Î‚ê‚½”Ô†‚Ì‰¹‚ğ—¬‚·&&ƒ‹[ƒv‚³‚¹‚é
+            // å‘¼ã°ã‚ŒãŸç•ªå·ã®éŸ³ã‚’æµã™&&ãƒ«ãƒ¼ãƒ—ã•ã›ã‚‹
             bgmAudioSource.clip = bgmAudioClip[bossSongIndex];
             bgmAudioSource.loop = true;
             bgmAudioSource.Play();
         }
         else
         {
-            // Šù‚É—¬‚ê‚Ä‚¢‚é‚È‚ç‚Æ‚¬‚ê‚³‚¹‚È‚¢
+            // æ—¢ã«æµã‚Œã¦ã„ã‚‹ãªã‚‰ã¨ãã‚Œã•ã›ãªã„
             if (bgmAudioSource.clip == bgmAudioClip[0] && bgmAudioSource.isPlaying)
             {
                 return;
             }
-            // ¡‚È‚Á‚Ä‚¢‚éBGM‚ğ~‚ß‚é
+            // ä»Šãªã£ã¦ã„ã‚‹BGMã‚’æ­¢ã‚ã‚‹
             bgmAudioSource.Stop();
-            // ‰Šú‚Ì‰¹‚ğ—¬‚·&&ƒ‹[ƒv‚³‚¹‚é
+            // åˆæœŸã®éŸ³ã‚’æµã™&&ãƒ«ãƒ¼ãƒ—ã•ã›ã‚‹
             bgmAudioSource.clip = bgmAudioClip[0];
             bgmAudioSource.loop = true;
             bgmAudioSource.Play();
         }
     }
     /// <summary>
-    /// ‚±‚Ìƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚çˆø”‚Ì’l‚ÌList”Ô†‚ğŒÄ‚Ño‚·
+    /// ã“ã®ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰å¼•æ•°ã®å€¤ã®Listç•ªå·ã‚’å‘¼ã³å‡ºã™
     /// </summary>
     /// <param name="index"></param>
     public void SESoundButton(int index)
