@@ -260,9 +260,9 @@ public class EnemyController : MonoBehaviour
         float remainingTime = Mathf.Max(0f, timeLimit - timer);
         // 画面に表示するテキスト
         spawnEnemy.enemyAttackEventText.text = $"画面を{targetTapCount}/{currentTapCount}回押せ\n残り{remainingTime:N0}秒";
-        // 画面に表示する時計回り制限画像
+        // 画面に表示する時計回りの制限画像の値の更新
         spawnEnemy.enemyAttackEventImage.fillAmount = timer/ timeLimit;
-        // 画面が押されるごとに+1
+        // 画面が押されるごとに+1でカウントを記録する
         if (Input.GetMouseButtonDown(0)) 
         {
             currentTapCount++;
