@@ -7,9 +7,9 @@ using DG.Tweening;
 
 public class SceneChanger : MonoBehaviour
 {
-    [Header("‰æ–Ê‚ğ•Â‚¶‚épanel")]
+    [Header("ç”»é¢ã‚’é–‰ã˜ã‚‹panel")]
     [SerializeField] private Image closePanel;
-    [Header("Às‚³‚ê‚½‚©")]
+    [Header("å®Ÿè¡Œã•ã‚ŒãŸã‹")]
     bool isAction;
     [Header("AudioSource&&SE")]
     [SerializeField] private AudioSource audioSource;
@@ -17,32 +17,36 @@ public class SceneChanger : MonoBehaviour
 
     private void Start()
     {
-        // ‹ó‚ÌƒV[ƒPƒ“ƒX‚ğì¬
+        // ç©ºã®ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’ä½œæˆ
         Sequence sequence = DOTween.Sequence();
-        // ‰Šú‚Í“–‚½‚è”»’è‚ğfalse
+        // åˆæœŸã¯å½“ãŸã‚Šåˆ¤å®šã‚’false
         closePanel.raycastTarget = false;
-        // ‰Šú‚Í‰Ÿ‚³‚ê‚Ä‚È‚¢‚©‚çfalse
+        // åˆæœŸã¯æŠ¼ã•ã‚Œã¦ãªã„ã‹ã‚‰false
         isAction = false;
-        // ˆÃ“]‚©‚ç‚Ì2•bŒã‚É‰æ–Ê‚ªŒ©‚ê‚é
+        // æš—è»¢ã‹ã‚‰ã®2ç§’å¾Œã«ç”»é¢ãŒè¦‹ã‚Œã‚‹
         sequence.Append(closePanel.DOFade(1.0f, 0f))
         .Append(closePanel.DOFade(0f, 2f));
     }
+    /// <summary>
+    /// ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆã‚‹ã¨ãã«å‘¼ã¶
+    /// </summary>
+    /// <param name="sceneName"></param>
     public void ChangeScene(string sceneName)
     {
-        // ‚Qd‰Ÿ‚µ‘Îô
+        // ï¼’é‡æŠ¼ã—å¯¾ç­–
         if(isAction!=true)
         {
-            // SE‚ğˆê‰ñ‚¾‚¯‚È‚ç‚·
+            // SEã‚’ä¸€å›ã ã‘ãªã‚‰ã™
             audioSource.clip = se;
             audioSource.Play();
             isAction = true;
-            // ‚à‚µŠù‚ÉˆÃ“]‚È‚ç0‚É–ß‚·
+            // ã‚‚ã—æ—¢ã«æš—è»¢ãªã‚‰0ã«æˆ»ã™
             if (closePanel.color.a == 1) closePanel.DOFade(0, 0.1f);
-            // ˆê”Ô‘O‚É•\¦‚·‚é
+            // ä¸€ç•ªå‰ã«è¡¨ç¤ºã™ã‚‹
             closePanel.transform.SetAsLastSibling();
-            // ‹ó‚ÌƒV[ƒPƒ“ƒX‚ğì¬
+            // ç©ºã®ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’ä½œæˆ
             Sequence sequence = DOTween.Sequence();
-            // ˆÃ“]‚©‚ç‚Ì2•bŒã‚ÉƒV[ƒ“Ø‚è‘Ö‚¦
+            // æš—è»¢ã‹ã‚‰ã®2ç§’å¾Œã«ã‚·ãƒ¼ãƒ³åˆ‡ã‚Šæ›¿ãˆ
             sequence.Append(closePanel.DOFade(1.0f, 2f))
                 .AppendCallback(() => SceneManager.LoadScene(sceneName));
         }
