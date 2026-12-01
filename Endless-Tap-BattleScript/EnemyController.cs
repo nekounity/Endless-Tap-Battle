@@ -41,8 +41,8 @@ public class EnemyController : MonoBehaviour
     [Header("弾む感覚（0〜1、1で完全に元の形に弾む）")]
     [SerializeField] private float elasticity = 0.5f;
 
-    [Header("一瞬白くするための設定")]   
-    [Header("白く発光させる時間")]
+    [Header("一瞬黒くするための設定")]   
+    [Header("黒く発光させる時間")]
     [SerializeField] private float flashDuration = 0.05f;    
     
     [Header("拡大縮小と色変化を同時に管理する用")]
@@ -112,7 +112,7 @@ public class EnemyController : MonoBehaviour
 
         damageSequence.Join(
             DOTween.Sequence()
-                .Append(spriteRenderer.DOColor(flashColor, flashDuration))  // 一瞬で真っ白（発光）にする
+                .Append(spriteRenderer.DOColor(flashColor, flashDuration))  // 一瞬で真っ黒（発光）にする
                 .Append(spriteRenderer.DOColor(originalColor, flashDuration))); // すぐに元の色に戻す
 
     }
@@ -131,9 +131,9 @@ public class EnemyController : MonoBehaviour
         currentAttack = Mathf.RoundToInt(enemyStatusData.enemyAttack * (1f + (level * 0.1f)));
         // 防御力は1.05倍(5%)
         currentDefense = Mathf.RoundToInt(enemyStatusData.enemyDefense * (1f + (level * 0.05f)));
-        // ExpとMoneyは乗算
-        currentExp = System.Math.Clamp(System.Math.Round(enemyStatusData.enemyExp * System.Math.Pow(1.05f, level - 1)),0,999999);
-        currentMoney = System.Math.Clamp(System.Math.Round(enemyStatusData.enemyMoney * System.Math.Pow(1.05f, level - 1)),0,999999);
+        // ExpとMoneyは乗算(5%)で最小値が0,最大値が999999
+        currentExp = System.Math.Clamp(System.Math.Round(enemyStatusData.enemyExp * System.Math.Pow(1.05f, level - 1)), 0, 999999);
+        currentMoney = System.Math.Clamp(System.Math.Round(enemyStatusData.enemyMoney * System.Math.Pow(1.05f, level - 1)), 0, 999999);
         currentSpeed = enemyStatusData.enemySpeed;//速度は変わらない
     }
     /// <summary>
@@ -310,7 +310,7 @@ public class EnemyController : MonoBehaviour
         // タップした数分の攻撃を敵に与える
         int finalDamage = Mathf.Max(1, player.totalAttack - currentDefense);
         EnemyrDamage(player.totalAttack +(finalDamage * (currentTapCount/2-1)), player.currentCriticalHitRate, player.currentCriticalDamage);
-        // 成功した時だけ初期化、失敗時は持ち越しできるように
+        // 成功した時だけ初期化、失敗時は持ち越しできるように初期化しない
         currentTapCount = 0;
     }
 
