@@ -28,7 +28,7 @@ public class SceneChanger : MonoBehaviour
         .Append(closePanel.DOFade(0f, 2f));
     }
     /// <summary>
-    /// シーン切り替えるときに呼ぶ
+    /// シーン切り替えするときに呼ぶ
     /// </summary>
     /// <param name="sceneName"></param>
     public void ChangeScene(string sceneName)
