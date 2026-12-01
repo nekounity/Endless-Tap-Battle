@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewStatus", menuName = "Status/PlayerData")]
 public class PlayerStatusData : ScriptableObject
 {
-    [Header("初期ステータス")]
+    [Header("蛻晄悄繧ｹ繝�繝ｼ繧ｿ繧ｹ")]
     public int playerHp;
     public int playerMaxHp;
     public int playerAttack;
