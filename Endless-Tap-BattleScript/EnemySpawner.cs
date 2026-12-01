@@ -26,16 +26,16 @@ public class EnemySpawner : MonoBehaviour
     [Header("現在の敵LV")]
     public int currentEnemyLv = 1;
 
-    [Header("playerController")]
+    [Header("PlayerController")]
     [SerializeField] private PlayerController playerController;
 
-    [Header("敵のステータスText")]
+    [Header("敵のステータステキスト")]
     public TextMeshProUGUI enemyStatusText;
 
-    [Header("特定の敵の曲をならすため用")]
+    [Header("特定の敵の曲をならす用")]
     public VolumeController enemySong;
 
-    [Header("敵の攻撃イベント用Panel&Text&Image")]
+    [Header("敵の攻撃イベント用パネル＆テキスト＆画像")]
     public GameObject enemyAttackEventPanel;
     public TextMeshProUGUI enemyAttackEventText;
     public Image enemyAttackEventImage;
@@ -67,13 +67,13 @@ public class EnemySpawner : MonoBehaviour
         // Lvの更新
         currentEnemyLv = lv;
 
-        // 20までが初回目標で21から変わるから、続ける場合のため動かしとく
+        // 20までが初回目標で21から変わるから、続ける場合のため動かす
         if (currentEnemyLv == 21)
         {
             gameManager.isWin = true; 
             gameManager.RestartGame();
         }
-        // 敵のLvが999になったら終わり
+        // 敵のLvが1000になったら終わり
         if (currentEnemyLv >= 1000)
         {
             gameManager.isWin = true;
