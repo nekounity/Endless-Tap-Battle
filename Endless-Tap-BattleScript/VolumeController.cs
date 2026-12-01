@@ -97,7 +97,7 @@ public class VolumeController : MonoBehaviour
             songCount = 0;
             // 呼ばれるごとに+1する
             bossSongIndex++;
-            // 全ての曲が最後まで呼ばれてたら初期化
+            // 全てのボス曲が最後まで呼ばれてたら初期化
             if (bossSongIndex>=bgmAudioClip.Count) bossSongIndex = 1;
             // 呼ばれた番号の音を流す&&ループさせる
             bgmAudioSource.clip = bgmAudioClip[bossSongIndex];
