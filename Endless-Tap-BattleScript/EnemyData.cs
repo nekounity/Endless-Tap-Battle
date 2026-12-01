@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName ="Enemy000",menuName ="Status/EnemyStatusData")]
 public class EnemyData : ScriptableObject
 {
-    [Header("初期ステータス")]
+    [Header("蛻晄悄繧ｹ繝�繝ｼ繧ｿ繧ｹ")]
     public int enemyHp = 120;
     public int enemyAttack = 20;
     public int enemyDefense = 10;
