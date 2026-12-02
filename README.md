@@ -2,7 +2,7 @@
 
 敵の攻撃を「超連打」で弾き返して反撃する、エンドレス・タップアクションRPGです。
 
-* **プレイURL（unityroom）**：https://unityroom.com
+* **プレイURL（unityroom）**：[https://unityroom.com](https://unityroom.com/games/jgetqi7umw5m8i)
 * **開発環境**：Unity / C#
 * **制作期間**：約2週間（個人制作）
 
