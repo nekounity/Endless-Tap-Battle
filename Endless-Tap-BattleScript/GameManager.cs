@@ -8,120 +8,130 @@ using unityroom.Api;
 using TMPro;
 public class GameManager : MonoBehaviour
 {
-    [Header("•\¦‚³‚ê‚éƒpƒlƒ‹—p"),Tooltip("0‚Í‹­‰»panelŠm’è")]
+    [Header("è¡¨ç¤ºã•ã‚Œã‚‹ãƒ‘ãƒãƒ«ç”¨"),Tooltip("0ã¯å¼·åŒ–panelç¢ºå®š")]
     public List<GameObject> displayPanel = new List<GameObject>();
     [Header("player")]
     [SerializeField] private PlayerController player;
-    [Header("‹­‰»,‘•”õ,‰ğœƒ{ƒ^ƒ“")]
+    [Header("å¼·åŒ–,è£…å‚™,è§£é™¤ãƒœã‚¿ãƒ³")]
     public List<Button> strengthButton = new List<Button>();
-    [Header("‰æ–Ê‚ğ•Â‚¶‚épanel")]
+    [Header("ç”»é¢ã‚’é–‰ã˜ã‚‹panel")]
     [SerializeField] private Image closePanel;
-    [Header("ƒŠƒUƒ‹ƒgpanel&&‰æ‘œ&&ƒeƒLƒXƒg&&‘±‚¯‚éƒ{ƒ^ƒ“&&ƒŠƒXƒ^[ƒgƒ{ƒ^ƒ“")]
+    [Header("ãƒªã‚¶ãƒ«ãƒˆpanel&&ç”»åƒ&&ãƒ†ã‚­ã‚¹ãƒˆ&&ç¶šã‘ã‚‹ãƒœã‚¿ãƒ³&&ãƒªã‚¹ã‚¿ãƒ¼ãƒˆãƒœã‚¿ãƒ³")]
     [SerializeField] private GameObject resltPanel;
     [SerializeField] private Image resltBackImage;
     [SerializeField] private TextMeshProUGUI resltText;
     [SerializeField] private Button resltButton;
     [SerializeField] private Button resltRestartButton;
-    [Header("“G‚Ì¶¬script")]
+    [Header("æ•µã®ç”Ÿæˆscript")]
     [SerializeField] private EnemySpawner enemySpawner;
-    [Header("ƒŠƒZƒbƒg‚³‚ê‚½‚©”»’è")]
+    [Header("ãƒªã‚»ãƒƒãƒˆã•ã‚ŒãŸã‹åˆ¤å®š")]
     public bool isReset;
-    [Header("Ÿ—˜ğŒ")]
+    [Header("å‹åˆ©æ¡ä»¶")]
     public bool isWin;
     private void Start()
     {
-        // ‹ó‚ÌƒV[ƒPƒ“ƒX‚ğì¬
+        // ç©ºã®ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’ä½œæˆ
         Sequence sequence = DOTween.Sequence();
-        // ‰Šú‚Í“–‚½‚è”»’è‚ğfalse
+        // åˆæœŸã¯å½“ãŸã‚Šåˆ¤å®šã‚’false
         closePanel.raycastTarget = false;
-        // ˆÃ“]‚©‚ç‚Ì2•bŒã‚É‰æ–Ê‚ªŒ©‚ê‚é
+        // æš—è»¢ã‹ã‚‰ã®2ç§’å¾Œã«ç”»é¢ãŒè¦‹ã‚Œã‚‹
         sequence.Append(closePanel.DOFade(1.0f, 0f))
         .Append(closePanel.DOFade(0f, 2f));
-        // ‰Šú‚Í‘S‚Ä”ñ•\¦
+        // åˆæœŸã¯å…¨ã¦éè¡¨ç¤º
         foreach (var panel in displayPanel) panel.SetActive(false);
         resltPanel.SetActive(false);
-        // ‰Šú‚É0‚ÅŒ©‚¦‚È‚­‚·‚é
+        // åˆæœŸã«0ã§è¦‹ãˆãªãã™ã‚‹
         resltBackImage.fillAmount = 0;
-        // ‰Šú‚Í‰Ÿ‚³‚ê‚È‚¢‚Ì‚Åfalse
+        // åˆæœŸã¯æŠ¼ã•ã‚Œãªã„ã®ã§false
         isReset = false;
     }
     /// <summary>
-    /// ¶‚Ü‚ê‚½uŠÔevent‚ğæ“¾
+    /// ç”Ÿã¾ã‚ŒãŸç¬é–“eventã‚’å–å¾—
     /// </summary>
     private void OnEnable() => player.playerDied += RestartGame;
     /// <summary>
-    /// ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚çˆø”‚Ì”Ô†‚Ìpanel‚ğ”ñ•\¦‚É‚·‚é
+    /// ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰å¼•æ•°ã®ç•ªå·ã®panelã‚’éè¡¨ç¤ºã«ã™ã‚‹
     /// </summary>
     /// <param name="index"></param>
     public void PushuCloseButton(int index) => displayPanel[index].SetActive(false);
     /// <summary>
-    /// ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚çˆø”‚Ì”Ô†‚Ìpanel‚ğ•\¦‚É‚·‚é
+    /// ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰å¼•æ•°ã®ç•ªå·ã®panelã‚’è¡¨ç¤ºã«ã™ã‚‹
     /// </summary>
     /// <param name="index"></param>
     public void PushuOpenButton(int index) => displayPanel[index].SetActive(true);
     /// <summary>
-    /// ƒŠƒXƒ^[ƒg‚µ‚½‚¢ê‡(ƒŠƒZƒbƒg‚©•‰‚¯‚½‚Æ‚«‚©Lv999)
+    /// ãƒªã‚¹ã‚¿ãƒ¼ãƒˆã—ãŸã„å ´åˆ(ãƒªã‚»ãƒƒãƒˆã‹è² ã‘ãŸã¨ãã‹Lv999)
     /// </summary>
     public void RestartGame()
     {
-        // ‚à‚µŠù‚ÉˆÃ“]‚È‚ç0‚É–ß‚·
+        // ã‚‚ã—æ—¢ã«æš—è»¢ãªã‚‰0ã«æˆ»ã™
         if (closePanel.color.a == 1) closePanel.DOFade(0, 0.1f);
-        // ‹ó‚ÌƒV[ƒPƒ“ƒX‚ğì¬
+        // ç©ºã®ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’ä½œæˆ
         Sequence sequence = DOTween.Sequence();
-        // “–‚½‚è”»’è‚ğ•t‚¯‚ÄŒã‚ë‚ğG‚ê‚È‚¢‚æ‚¤‚É‚·‚é
+        // å½“ãŸã‚Šåˆ¤å®šã‚’ä»˜ã‘ã¦å¾Œã‚ã‚’è§¦ã‚Œãªã„ã‚ˆã†ã«ã™ã‚‹
         closePanel.raycastTarget = true;
         if (isReset==true)
         {
-            // Œ»İ‚Ì‰æ–Ê‚©‚ç“ñ•b‚©‚¯‚ÄˆÃ“]‚·‚é
+            // ç¾åœ¨ã®ç”»é¢ã‹ã‚‰äºŒç§’ã‹ã‘ã¦æš—è»¢ã™ã‚‹
             sequence.Append(closePanel.DOFade(1.0f, 2f))
-            // ¡ŠJ‚¢‚Ä‚¢‚éƒV[ƒ“‚Ì–¼‘O‚ğæ“¾‚µ‚ÄÀs
+            // ä»Šé–‹ã„ã¦ã„ã‚‹ã‚·ãƒ¼ãƒ³ã®åå‰ã‚’å–å¾—ã—ã¦å®Ÿè¡Œ
             .AppendCallback(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
         }
         else
         {
-            // Ÿ—˜ğŒ‚Å—ˆ‚½‚Æˆá‚¤‚Æ‚«‚Ìƒ{ƒ^ƒ“‚Ì•\¦
-            if (isWin == true) resltRestartButton.gameObject.SetActive(false);
-            else resltButton.gameObject.SetActive(false);
-            // ƒŠƒUƒ‹ƒg‚ÌƒeƒLƒXƒg‚É•\¦‚·‚é•¶š
-            string resltMessage = $"‹L˜^\n“G‚ÌLv{enemySpawner.currentEnemyLv-1}/999";
-            if (enemySpawner.currentEnemyLv == 21) resltMessage  += "\nƒNƒŠƒA";
-            if (enemySpawner.currentEnemyLv == 1000) resltMessage += "\nŠ®‘SƒNƒŠƒA";
-            // Š®¬‚µ‚½•¶Í‚ğƒeƒLƒXƒg‚ÉƒZƒbƒg‚µ‚ÄA•\¦•¶š”‚ğ0‚É‚·‚é
+           // å‹åˆ©æ¡ä»¶ã§æ¥ãŸæ™‚ã¨é•ã†ã¨ãã®ãƒœã‚¿ãƒ³ã®è¡¨ç¤º(winã ã¨æŒ‘ã‚€,elseãªã‚‰ãƒªã‚¹ã‚¿ãƒ¼ãƒˆ)
+            if (isWin == true)
+            {
+                resltRestartButton.gameObject.SetActive(false); 
+                resltButton.gameObject.SetActive(true);
+            }
+            else
+            {
+                resltRestartButton.gameObject.SetActive(true);
+                resltButton.gameObject.SetActive(false);
+            }
+            // ãƒªã‚¶ãƒ«ãƒˆã®ãƒ†ã‚­ã‚¹ãƒˆã«è¡¨ç¤ºã™ã‚‹æ–‡å­—
+            string resltMessage = $"è¨˜éŒ²\næ•µã®Lv{enemySpawner.currentEnemyLv-1}/999";
+            if (enemySpawner.currentEnemyLv == 21) resltMessage  += "\nã‚¯ãƒªã‚¢";
+            if (enemySpawner.currentEnemyLv == 1000) resltMessage += "\nå®Œå…¨ã‚¯ãƒªã‚¢";
+            // å®Œæˆã—ãŸæ–‡ç« ã‚’ãƒ†ã‚­ã‚¹ãƒˆã«ã‚»ãƒƒãƒˆã—ã¦ã€è¡¨ç¤ºæ–‡å­—æ•°ã‚’0ã«ã™ã‚‹
             resltText.text = resltMessage;
             resltText.maxVisibleCharacters = 0;
-            // Œ»İ‚Ì‰æ–Ê‚©‚ç“ñ•b‚©‚¯‚ÄˆÃ“]‚·‚é
+            // ç¾åœ¨ã®ç”»é¢ã‹ã‚‰äºŒç§’ã‹ã‘ã¦æš—è»¢ã™ã‚‹
             sequence.Append(closePanel.DOFade(1.0f, 2f))
-                // ƒŠƒUƒ‹ƒg‰æ–Ê‚ğ•\¦‚·‚é
+                // ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã‚’è¡¨ç¤ºã™ã‚‹
                 .AppendCallback(() => resltPanel.SetActive(true))
-                // ƒŠƒUƒ‹ƒg‰æ–Ê‚Ìü‚ğ2•bŒã‚ÉŠ®‘S•\¦‚·‚é
+                // ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã®ç·šã‚’2ç§’å¾Œã«å®Œå…¨è¡¨ç¤ºã™ã‚‹
                 .Append(resltBackImage.DOFillAmount(1.0f, 2f))
-                // ƒŠƒUƒ‹ƒg‰æ–Ê‚Å•\¦‚·‚éƒeƒLƒXƒg‚ğˆê•¶š‚Ã‚Âˆê’è‚Ì‘¬“x‚Å•\¦‚·‚é
+                // ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã§è¡¨ç¤ºã™ã‚‹ãƒ†ã‚­ã‚¹ãƒˆã‚’ä¸€æ–‡å­—ã¥ã¤ä¸€å®šã®é€Ÿåº¦ã§è¡¨ç¤ºã™ã‚‹
                 .Append(DOTween.To(() => resltText.maxVisibleCharacters, x => resltText.maxVisibleCharacters = x, resltMessage.Length, 2f).SetEase(Ease.Linear))
                 .AppendCallback(() =>
                 {
-                    // ‚à‚µ“G‚ÌLv‚ª999‚¾‚Á‚½ê‡‘±‚¯‚éƒ{ƒ^ƒ“‚ğƒŠƒXƒ^[ƒgƒ{ƒ^ƒ“‚É‚·‚é
+                    // ã‚‚ã—æ•µã®LvãŒ999ã ã£ãŸå ´åˆç¶šã‘ã‚‹ãƒœã‚¿ãƒ³ã‚’ãƒªã‚¹ã‚¿ãƒ¼ãƒˆãƒœã‚¿ãƒ³ã«ã™ã‚‹
                     if ((enemySpawner.currentEnemyLv - 1) == 999)
                     {
                         resltButton.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
-                        // qƒIƒuƒWƒFƒNƒg‚©‚çƒeƒLƒXƒg‚ğæ“¾‚·‚é
+                        // å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰ãƒ†ã‚­ã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹
                         TextMeshProUGUI resltButtonText = resltButton.GetComponentInChildren<TextMeshProUGUI>();
-                        resltButtonText.text = "ƒŠƒXƒ^[ƒg";
+                        resltButtonText.text = "ãƒªã‚¹ã‚¿ãƒ¼ãƒˆ";
                     }
                 });
+                 // çµ‚ã‚ã£ãŸã‚‰åˆæœŸåŒ–(ã“ã‚ŒãŒãªã„ã¨Lv20å¾Œã«è² ã‘ã¦æ¥ãŸå ´åˆãƒªã‚¹ã‚¿ãƒ¼ãƒˆã«ãªã‚‰ãªã„)
+                 isWin = false;
         }
     }
     /// <summary>
-    /// ƒ{ƒ^ƒ“‚Å‰Ÿ‚³‚ê‚½ê‡‚Ìˆ—
+    /// ãƒœã‚¿ãƒ³ã§æŠ¼ã•ã‚ŒãŸå ´åˆã®å‡¦ç†
     /// </summary>
     public void PushuRestartGame()
     {
         isReset = true;
-        // ˆê”Ô‘O‚É•\¦‚·‚é
+        // ä¸€ç•ªå‰ã«è¡¨ç¤ºã™ã‚‹
         closePanel.transform.SetAsLastSibling();
         RestartGame();
     }
     /// <summary>
-    /// unityroom‚Ìƒ‰ƒ“ƒLƒ“ƒO‚É‰½ƒŒƒx‚Ì“G‚Ü‚Ås‚¯‚½‚©XV‚·‚é
+    /// unityroomã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã«ä½•ãƒ¬ãƒ™ã®æ•µã¾ã§è¡Œã‘ãŸã‹æ›´æ–°ã™ã‚‹
     /// </summary>
     public void UnityroomRanking()
     {
