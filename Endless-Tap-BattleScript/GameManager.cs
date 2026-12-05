@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject resltPanel;
     [SerializeField] private Image resltBackImage;
     [SerializeField] private TextMeshProUGUI resltText;
-    [SerializeField] private Button resltButton;
+    [SerializeField] private Button resltContinueButton;
     [SerializeField] private Button resltRestartButton;
     [Header("敵の生成script")]
     [SerializeField] private EnemySpawner enemySpawner;
@@ -79,16 +79,16 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-           // 勝利条件で来た時と違うときのボタンの表示(winだと挑む,elseならリスタート)
+            // 勝利条件で来た時と違うときのボタンの表示(winだと挑む,elseならリスタート)
             if (isWin == true)
             {
                 resltRestartButton.gameObject.SetActive(false); 
-                resltButton.gameObject.SetActive(true);
+                resltContinueButton.gameObject.SetActive(true);
             }
             else
             {
                 resltRestartButton.gameObject.SetActive(true);
-                resltButton.gameObject.SetActive(false);
+                resltContinueButton.gameObject.SetActive(false);
             }
             // リザルトのテキストに表示する文字
             string resltMessage = $"記録\n敵のLv{enemySpawner.currentEnemyLv-1}/999";
@@ -110,18 +110,28 @@ public class GameManager : MonoBehaviour
                     // もし敵のLvが999だった場合続けるボタンをリスタートボタンにする
                     if ((enemySpawner.currentEnemyLv - 1) == 999)
                     {
-                        resltButton.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
+                        resltContinueButton.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
                         // 子オブジェクトからテキストを取得する
-                        TextMeshProUGUI resltButtonText = resltButton.GetComponentInChildren<TextMeshProUGUI>();
+                        TextMeshProUGUI resltButtonText = resltContinueButton.GetComponentInChildren<TextMeshProUGUI>();
                         resltButtonText.text = "リスタート";
                     }
                 });
-                 // 終わったら初期化(これがないとLv20後に負けて来た場合リスタートにならない)
-                 isWin = false;
         }
     }
     /// <summary>
-    /// ボタンで押された場合の処理
+    /// 続けるボタンで押された場合の処理
+    /// </summary>
+    public void PushuContinueGame()
+    {
+        // 初期化(これでLv999の時にしかもう達成されない)
+        isWin = false;
+        // closePanelを0に戻す
+        closePanel.DOFade(0, 0.1f);
+        // r\リザルト画面を閉じる
+        resltPanel.SetActive(false);
+    }
+    /// <summary>
+    /// リスタートボタンで押された場合の処理
     /// </summary>
     public void PushuRestartGame()
     {
