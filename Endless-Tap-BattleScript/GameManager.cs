@@ -127,7 +127,7 @@ public class GameManager : MonoBehaviour
         isWin = false;
         // closePanelを0に戻す
         closePanel.DOFade(0, 0.1f);
-        // r\リザルト画面を閉じる
+        // リザルト画面を閉じる
         resltPanel.SetActive(false);
     }
     /// <summary>
