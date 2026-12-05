@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -148,8 +148,8 @@ public class ItemStorage : MonoBehaviour
     /// <param name="equipmentData"></param>
     public void PushEquipmentLvUpButton()
     {
-        // 消費する分のゴールドがある&&playerのLvが装備レベルより高いならLvを上げる&&上限レベル以下なら
-        if (currentEquipmentData.nextUpgradeCost <= playerController.currentMoney&&playerController.currentlevel>=currentEquipmentData.currentLevel&&currentEquipmentData.currentLevel<currentEquipmentData.currentMaxLevel)
+        // 消費する分のゴールドがある&&装備のLvがプレイヤーより低いならLvを上げる&&上限レベル以下なら
+        if (currentEquipmentData.nextUpgradeCost <= playerController.currentMoney&& currentEquipmentData.currentLevel<playerController.currentlevel&&currentEquipmentData.currentLevel<currentEquipmentData.currentMaxLevel)
         {
             // 消費処理
             playerController.currentMoney = playerController.currentMoney - currentEquipmentData.nextUpgradeCost;
